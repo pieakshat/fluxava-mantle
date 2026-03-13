@@ -1,0 +1,12 @@
+/* Minimal App styles */
+#root {
+  min-height: 100vh;
+  background-color: #0A0A0A;
+}
+
+/* Clean, professional spacing */
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}

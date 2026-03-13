@@ -1,0 +1,423 @@
+/* Helvetica Light Typography */
+/* Using system Helvetica Light with web-safe fallbacks */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core neutrals - warmer grays for eye comfort */
+    --background: 0 0% 4%;
+    /* Near-black base */
+    --foreground: 0 0% 98%;
+    /* Off-white for readability */
+
+    /* Cards with more elevation variation */
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 98%;
+    --card-hover: 0 0% 12%;
+    --card-border: 0 0% 20%;
+    /* Lighter border for definition */
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Refined green scale - professional muted tones */
+    --primary: 142 60% 45%;
+    /* Muted for professional appearance */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 55% 52%;
+    --primary-dark: 142 65% 38%;
+
+    /* Secondary with better foreground contrast */
+    --secondary: 0 0% 13%;
+    --secondary-foreground: 0 0% 85%;
+    /* Brighter secondary text */
+    --secondary-light: 0 0% 18%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 72%;
+    --muted-dark: 0 0% 11%;
+
+    /* Accent for subtle highlights */
+    --accent: 200 50% 45%;
+    /* Muted for professional use */
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 200 45% 52%;
+
+    /* Semantics - distinct and accessible */
+    --destructive: 0 84% 60%;
+    /* Red stays strong */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 55% 45%;
+    /* Professional success green */
+    --success-foreground: 0 0% 4%;
+
+    --warning: 40 70% 50%;
+    /* Softer, professional amber */
+    --warning-foreground: 0 0% 4%;
+
+    --info: 200 50% 50%;
+    /* Muted blue for info */
+    --info-foreground: 0 0% 100%;
+
+    /* Status colors - professional muted tones */
+    --crypto-mint: 142 55% 50%;
+    /* Muted mint */
+    --crypto-verified: 200 50% 50%;
+    /* Muted verified */
+    --crypto-pending: 40 65% 50%;
+    /* Muted pending */
+    --crypto-glow: 142 55% 45%;
+
+    --border: 0 0% 22%;
+    /* Crisp borders */
+    --input: 0 0% 13%;
+    --ring: 142 50% 45%;
+    /* Subtle ring focus */
+
+    --radius: 0.5rem;
+  }
+
+
+  .dark {
+    /* Same as root - always dark mode */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+    --card-hover: 0 0% 10%;
+    --card-border: 0 0% 15%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 142 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 55% 52%;
+    --primary-dark: 142 65% 38%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 78%;
+    --secondary-light: 0 0% 16%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 78%;
+    --muted-dark: 0 0% 10%;
+    --accent: 200 50% 45%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 200 45% 52%;
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-light: 0 85% 70%;
+    --success: 142 55% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 50% 52%;
+    --warning: 40 70% 50%;
+    --warning-foreground: 0 0% 4%;
+    --warning-light: 40 65% 58%;
+    --info: 200 50% 50%;
+    --info-foreground: 0 0% 100%;
+    --info-light: 200 45% 58%;
+    --crypto-mint: 142 55% 50%;
+    --crypto-verified: 200 50% 50%;
+    --crypto-pending: 40 65% 50%;
+    --crypto-glow: 142 55% 45%;
+    --border: 0 0% 18%;
+    --input: 0 0% 12%;
+    --ring: 142 50% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border transition-colors duration-200;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+  }
+
+  /* Headings - clean hierarchy */
+  h1 {
+    @apply text-4xl md:text-5xl font-semibold tracking-tight text-white;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl font-semibold tracking-tight text-white;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl font-semibold text-white;
+    letter-spacing: -0.01em;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl font-semibold text-white;
+  }
+
+  h5 {
+    @apply text-lg md:text-xl font-medium text-white;
+  }
+
+  h6 {
+    @apply text-base md:text-lg font-medium text-white;
+  }
+
+  /* Paragraphs - generous line height */
+  p {
+    @apply leading-relaxed text-muted-foreground;
+  }
+
+  /* Form elements - high contrast for clarity */
+  input,
+  textarea,
+  select {
+    @apply font-light transition-all duration-200;
+    font-weight: 300;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  label {
+    @apply font-light text-sm text-muted-foreground mb-2 block;
+    font-weight: 300;
+  }
+
+  /* Smooth focus states */
+  button:focus-visible,
+  a:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* Clean card styles - professional look */
+.glass {
+  @apply bg-card border border-border/60;
+}
+
+.glass-hover {
+  @apply transition-colors duration-200 hover:bg-card-hover;
+}
+
+.glass-card {
+  @apply bg-card border border-border/60 rounded-lg shadow-sm;
+}
+
+.glass-panel {
+  @apply bg-card border border-border/50 rounded-lg;
+}
+
+/* Status badges */
+.badge-verified {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-success/10 text-success border border-success/20;
+}
+
+.badge-pending {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-warning/10 text-warning border border-warning/20;
+}
+
+.badge-minted {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-crypto-mint/10 text-crypto-mint border border-crypto-mint/20;
+}
+
+/* Card component base - sharp and minimal */
+.card-elevated {
+  @apply bg-card rounded-lg border border-card-border shadow-card transition-colors duration-200;
+}
+
+.card-interactive {
+  @apply card-elevated hover:border-primary/40 cursor-pointer;
+}
+
+/* Input enhancements - high contrast */
+.input-crypto {
+  @apply w-full px-4 py-3 bg-input border border-border rounded-lg text-white placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-200;
+}
+
+/* Button variants - minimal and sharp */
+.btn-primary {
+  @apply px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary-light transition-colors duration-200;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-secondary text-secondary-foreground rounded-lg font-medium hover:bg-secondary-light transition-colors duration-200;
+}
+
+.btn-ghost {
+  @apply px-6 py-3 bg-transparent text-foreground rounded-lg font-medium hover:bg-secondary transition-colors duration-200;
+}
+
+.btn-outline {
+  @apply px-6 py-3 bg-transparent border border-border text-foreground rounded-lg font-medium hover:border-primary hover:text-primary transition-colors duration-200;
+}
+
+/* Smooth page transitions */
+.page-transition {
+  @apply transition-all duration-300 ease-smooth;
+}
+
+.page-enter {
+  @apply opacity-0 translate-y-4;
+}
+
+.page-enter-active {
+  @apply opacity-100 translate-y-0 transition-all duration-500 ease-smooth;
+}
+
+.page-exit {
+  @apply opacity-100;
+}
+
+.page-exit-active {
+  @apply opacity-0 transition-opacity duration-300;
+}
+
+/* Scroll behavior */
+html {
+  @apply scroll-smooth;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full hover:bg-muted-foreground/50;
+}
+
+/* Hide scrollbars utility */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Container utilities */
+.container-breathe {
+  @apply container mx-auto px-6 sm:px-8 lg:px-12 xl:px-16;
+}
+
+.section-spacing {
+  @apply py-12 md:py-16 lg:py-24;
+}
+
+/* Subtle loading effect */
+.shimmer {
+  @apply relative overflow-hidden;
+}
+
+.shimmer::after {
+  content: '';
+  @apply absolute inset-0 bg-muted/20;
+}
+
+/* Skeleton loaders */
+.skeleton {
+  @apply animate-pulse bg-muted rounded;
+}
+
+/* Tooltip base */
+.tooltip {
+  @apply absolute z-50 px-3 py-2 text-xs bg-popover text-popover-foreground border border-border rounded-lg shadow-elevated opacity-0 pointer-events-none transition-opacity duration-200;
+}
+
+.tooltip-visible {
+  @apply opacity-100 pointer-events-auto;
+}
+
+/* Responsive utilities for crypto UI */
+@media (max-width: 640px) {
+  .card-stack {
+    @apply space-y-4;
+  }
+}
+
+@media (min-width: 641px) {
+  .card-grid {
+    @apply grid grid-cols-2 gap-6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid {
+    @apply grid-cols-3;
+  }
+}
+
+/* Accessibility improvements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus visible utilities */
+.focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+/* Subtle professional effects */
+.professional-card {
+  @apply bg-card border border-border/40 shadow-sm hover:shadow-md transition-shadow duration-200;
+}
+
+.professional-button {
+  @apply transition-colors duration-200 hover:bg-secondary/50;
+}
+
+/* Clean status indicators */
+.status-active {
+  @apply bg-primary/10 text-primary border border-primary/20;
+}
+
+.status-pending {
+  @apply bg-warning/10 text-warning border border-warning/20;
+}
+
+.status-verified {
+  @apply bg-success/10 text-success border border-success/20;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  @apply transition-all duration-200 ease-out;
+}
+
+/* Refined glassmorphism */
+.glass-subtle {
+  @apply bg-card/60 backdrop-blur-md border border-border/30;
+}
+
+/* Professional button - clean and simple */
+.button-gradient {
+  @apply bg-primary hover:bg-primary-light text-primary-foreground border border-primary/20 transition-colors duration-200;
+}
+
+.button-gradient:hover {
+  @apply shadow-sm;
+}
